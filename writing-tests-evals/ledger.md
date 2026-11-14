@@ -40,10 +40,12 @@ f325f7f0d7c26ece  heuristic-07-one-behavior-per-test
 360f1da6003a5a46  heuristic-09-owning-layer
 0020a43df6f4736f  heuristic-10-wait-before-a-held-read
 218faea5364540eb  heuristic-11-wiring-not-a-copy
-ed117d172c5bf22d  review-a-subtle-cart-spec
+b39221e72292d5a5  review-a-subtle-cart-spec
 94c0d3136336ebd4  triage-a-scoring-spec
 3f5b78b89bbf6ff9  write-a-rate-limiter-test
 ```
+
+The user approved one change to the frozen graders. After iteration 14, review-cart dropped grader 04 and rewrote 05 and 06. The hash above is the new one.
 
 ## Candidates
 
@@ -58,7 +60,7 @@ for the section showed a gap in another iteration. Rows 1 to 7 have no gap.
 
 | # | Section | Proposed cut | Evidence | Status | Iteration |
 |---|---|---|---|---|---|
-| 1 | Inv: no shared `let` | Delete the bullet "No `let` that tests share" | e2e-08 tied in iterations 5 and 6. review-cart tied in iteration 4. | untried | |
+| 1 | Inv: no shared `let` | Delete the bullet "No `let` that tests share" | e2e-08 tied in iterations 5 and 6. review-cart tied in iteration 4. | untried | 14: no decision, grader faults in review-cart 3 to 6 and e2e-08 3 |
 | 2 | Inv: info only | Delete the bullet "Info only" | e2e-10 tied in iteration 5. | untried | |
 | 3 | Inv: 20 lines | Delete the measurement sentences. Keep "A test body is 20 lines or fewer. Warning." | e2e-10 tied in iteration 5. h07 tied in iterations 9 and 10. | untried | |
 | 4 | Inv: an e2e assertion retries | Delete the last two sentences, on the held `const` and on `toPass` | e2e-09 tied in iteration 5. h10 tied in iterations 9 and 10. | untried | |
