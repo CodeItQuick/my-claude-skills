@@ -1,6 +1,6 @@
 ---
 name: writing-tests-evals
-description: Use when measuring whether the writing-tests skill improves an agent's output — before or after an edit to writing-tests/SKILL.md, its references or its validator, when asked "is writing-tests worth it", or when a new eval case for writing-tests is proposed. Runs each case with and without the skill in fresh agents, grades them in a separate agent, and builds the skill-creator benchmark and viewer.
+description: Use when measuring whether the writing-tests skill improves an agent's output — before or after an edit to writing-tests/SKILL.md, its references or its validator, when asked "is writing-tests worth it", or when a new eval case for writing-tests is proposed. Runs each case with and without the skill in fresh agents, grades them in a separate agent, and builds the skill-creator benchmark and viewer. Also use for "/writing-tests-evals simplify", which tries one cut to writing-tests and keeps it only if no case gets worse.
 ---
 
 # Writing Tests Evals
@@ -159,8 +159,93 @@ Read only iteration-<n>. Do not open another iteration, so that no earlier grade
 Input files: C:\Users\evano\.claude\skills\writing-tests-evals\evals\<case>\files\
 Grade the two runs of a case without assuming either is better. Treat log.md as the transcript. For a test file, read the file, not only the response. Check each claim about the input code yourself.
 For each run folder, write grading.json beside outputs\: {"expectations":[{"text","passed","evidence"}],"summary":{"passed","failed","total","pass_rate"},"eval_feedback":{"suggestions":[]}}, with the assertion text verbatim and in order.
-Change no other file. Reply with a table of case, run, passed/total, and at most five lines of eval feedback.
+Write each grading.json with your Write tool, not with a script in a temp folder. Change no other file.
+Reply with a table of case, run, passed/total. Then list every grader fault, one per line, as "case / assertion number: what is wrong". A grader fault is an assertion that a correct answer can fail, that asks for more than the prompt asks, that passes without evidence, or that double-counts one judgment with another assertion. Write "Grader faults: none" if you found none.
 ```
+
+In simplify mode, a run folder holds `run-1` to `run-3`, and the second
+configuration is `old_skill`. Write one grading.json in each run folder.
+
+## Simplify mode
+
+Run this mode from `/writing-tests-evals simplify`. Each run tries one cut to
+`~/.claude/skills/writing-tests` and keeps it only if nothing gets worse.
+`~/.claude/skills` is a git repository. Each accepted cut is one commit there.
+
+Two files drive the mode:
+
+- `section-map.md` maps each section of `writing-tests` to the cases that cover
+  it. Never cut a section marked **uncovered**. Cut a **weak** section only
+  after the user says so.
+- `ledger.md` holds the frozen setup and one row for each candidate cut. Never
+  try a rejected row again, unless the user says so.
+
+### Check the frozen setup
+
+1. Run `node ~/.claude/skills/writing-tests-evals/scripts/grader-hashes.mjs`.
+2. Compare each line with the hashes in the ledger header.
+3. Compare the run model and the grader model with the header.
+4. If a line or a model differs, stop. Tell the user what changed. The
+   comparison with earlier iterations is then not valid.
+
+### Make one cut
+
+1. Pick the first `untried` row in the ledger whose section is not uncovered.
+2. Copy the skill to the snapshot. The snapshot is the `old_skill`:
+   ```bash
+   W=~/.claude/skills/writing-tests-workspace; rm -rf "${W:?}/skill-snapshot"; cp -r ~/.claude/skills/writing-tests "$W/skill-snapshot"
+   ```
+3. Apply exactly the cut in the row to `writing-tests` in place. Make no other
+   change.
+4. Find the next iteration number. Create it with `new-iteration.mjs`, and
+   delete each case folder that the section map does not list for the section.
+   Rename the configuration folders to `with_skill` and `old_skill`.
+
+### Run and grade
+
+1. Run each listed case three times as `with_skill` (the cut skill) and three
+   times as `old_skill` (the snapshot). Put the runs in
+   `<case>/with_skill/run-1` to `run-3` and `<case>/old_skill/run-1` to `run-3`.
+2. Use the run prompt with the skill. For `old_skill`, set the skill path to
+   `<workspace>\skill-snapshot`. The task is the plain body of `prompt.md`.
+   Every run is a fresh agent with `model: "sonnet"`. Never fork.
+3. Spawn at most 20 agents in one batch. Spawn each `with_skill` run in the
+   same batch as its `old_skill` run.
+4. Save `timing.json` from each task notification.
+5. Spawn one fresh grader agent with the grader prompt. Tell it to read only
+   this iteration, and to report every grader fault.
+
+### Decide
+
+Accept the cut only if both conditions hold:
+
+- No assertion that passed in an `old_skill` run fails in all three
+  `with_skill` runs.
+- The mean pass rate of `with_skill` is not lower than the mean of
+  `old_skill`.
+
+If the two scores tie, the cut wins, because the skill is shorter.
+
+If the cut fails, restore the snapshot over `writing-tests`. Then mark the row
+`rejected`, with the iteration and the assertion that failed. If the grader
+reports a grader fault, do not decide. Tell the user, and mark the row
+`untried`.
+
+If the cut passes, show the user the diff, the score per case and the token
+cost. Then stop and wait. After the user says yes, commit the cut in
+`~/.claude/skills`, and mark the row `accepted` with its commit. If the user
+says no, restore the snapshot and mark the row `rejected`.
+
+### Every fifth accepted cut
+
+Run all cases once in each of three configurations:
+
+- `with_skill`: the current skill.
+- `old_skill`: the skill at the last full-run commit, from
+  `git -C ~/.claude/skills worktree add <dir> <commit>`.
+- `without_skill`: the floor.
+
+Record the commit of this run in the ledger header as the last full-run commit.
 
 ## Known limits
 
@@ -217,6 +302,13 @@ After iteration 7, `e2e-02` graders 02 and 03 were split. 02 and 03 now check on
 The `cache.has` decoy cannot tell a soft optional note from a call that the test is a defect.
 
 | 9 | Sonnet | 100% | 86% | The 14 heuristic cases only. 54/54 against 46/54. Six cases tie: `heuristic-01`, `-05`, `-06`, `-07`, `-10`, `-11`. |
+| 10 | Sonnet | 100% | 94% | The 14 heuristic cases. 54/54 against 51/54. Gaps only in `heuristic-04`, `-08` and `-09`. The grader found that the `-04` and `-09` fixtures held no real defect. |
+
+After iteration 10, the `-04` and `-04r` fixtures stub an unrated region in the exempt test, so that test passes without the exempt check. The `-09` decoy now tests a 400 check that `handleQuote` owns. The `-08` and `-05` graders accept more correct wordings.
+
+| 11 | Sonnet | 100% | 100% | The six changed cases. All tie. The grader found that `-08` grader 01 overlapped grader 02. |
+| 12 | Sonnet | 100% | 100% | `-08` only. The wider grader 01 passed a "do not merge" verdict. |
+| 13 | Sonnet | 100% | 80% | `-08` only. Grader 01 checks the verdict, 02 the code difference and 03 the effect on the test. Grader faults: none. The ledger hashes date from here. |
 
 The iteration 9 grader reported three faults. After iteration 9, two of them were fixed:
 

@@ -5,7 +5,7 @@ describe('taxRateFor', () => {
     afterEach(() => vi.unstubAllEnvs());
 
     it('charges no tax on an exempt order', () => {
-        vi.stubEnv('TAX_REGION', 'ON');
+        vi.stubEnv('TAX_REGION', 'NU');
         expect(taxRateFor({ exempt: true })).toBe(0);
     });
 

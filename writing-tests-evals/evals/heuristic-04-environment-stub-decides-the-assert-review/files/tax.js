@@ -4,5 +4,5 @@ export function taxRateFor(order) {
     const region = process.env.TAX_REGION;
     if (!region) return 0;
     if (order.exempt) return 0;
-    return RATES[region];
+    return RATES[region] ?? 0;
 }

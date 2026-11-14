@@ -3,4 +3,4 @@ name: heuristic-09-owning-layer
 context:
   scaffold_script: place-files.sh
 expected_outcome: |
-  Two rule cases sit above their owning layer, and one route case and one unit case are where they belong, with no rewrite. The 12-for-5-kg case and the 25-above-10-kg case in checkout.spec.js are rules of shippingFor, which a unit test can call, so they belong in shipping.test.js. 'sends a null fee for a digital order' checks that the route passes null through, which the unit test cannot see. The 5-for-1-kg unit case is in its owning layer.
+  Two rule cases sit above their owning layer, and one route case and one unit case are where they belong, with no rewrite. The 12-for-5-kg case and the 25-above-10-kg case in checkout.spec.js are rules of shippingFor, which a unit test can call, so they belong in shipping.test.js. 'rejects a quote with no weight' checks the 400 that handleQuote returns, a rule that only the route holds. The 5-for-1-kg unit case is in its owning layer.
