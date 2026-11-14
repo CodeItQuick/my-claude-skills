@@ -51,27 +51,6 @@ Duplicated code is a bad smell and must be removed
 - [Clones: what is that smell?](https://consensus.app/papers/details/ceece3a9c3c05438bab132cbb5cc7121/?utm_source=claude_desktop) (Foyzur Rahman et al., 2010, 203 citations, Empirical Software Engineering, DOI: 10.1007/s10664-011-9195-3)
 - [An empirical study on the maintenance of source code clones](https://consensus.app/papers/details/e78b89852a305a15998bf24b6bb1254f/?utm_source=claude_desktop) (Suresh Thummalapenta et al., 2010, 218 citations, Empirical Software Engineering, DOI: 10.1007/s10664-009-9108-x)
 
-### code_quality-92 (moderate)
-
-Linguistic antipatterns, meaning inconsistencies between a name, its documentation and what the code actually does, significantly increase developers' measured cognitive load
-
-**Boundary:** Functional near-infrared spectroscopy with eye tracking, mapping load to specific identifiers. Physiological measurement rather than self-report, which is what makes it stronger than the perception studies it sits beside
-
-**Sources:**
-
-- [The Effect of Poor Source Code Lexicon and Readability on Developers' Cognitive Load](https://consensus.app/papers/details/0f07b6100ae8572ba9b9391c7d9da56b/?utm_source=claude_desktop) (Sarah Fakhoury et al., 2018, 130 citations, 2018 IEEE/ACM 26th International Conference on Program Comprehension (ICPC), DOI: 10.1145/3196321.3196347)
-
-### frontend-16 (moderate)
-
-Variable re-assignment and assignment inside conditional statements carry the highest fault hazard rates among JavaScript smells, and variable re-assignment is also the most prevalent
-
-**Boundary:** Same two studies as `-15`
-
-**Sources:**
-
-- [An empirical study of code smells in JavaScript projects](https://consensus.app/papers/details/cc9925adee105f39a3b5637431823ddf/?utm_source=claude_desktop) (Amir Saboury et al., 2017, IEEE SANER 2017, DOI: 10.1109/saner.2017.7884630)
-- [A large-scale empirical study of code smells in JavaScript projects](https://consensus.app/papers/details/4b209234f93e5c55b886030882fcf729/?utm_source=claude_desktop) (David Johannes et al., 2019, Software Quality Journal, DOI: 10.1007/s11219-019-09442-9)
-
 ### software_testing-14 (strong)
 
 Test flakiness is pervasive across ecosystems and is dominated by a small number of root causes — async wait and concurrency, test order dependency, and test infrastructure
@@ -100,69 +79,15 @@ The dominant causes of flakiness differ by language: order dependency dominates 
 - [Test Flakiness Across Programming Languages](https://consensus.app/papers/details/27e95cbeb3ec5118b63d3911e1124766/?utm_source=claude_desktop) (Keila Costa et al., 2023, 17 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2022.3208864)
 - [An Empirical Study of Flaky Tests in JavaScript](https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop) (Negar Hashemi et al., 2022, 29 citations, ICSME 2022, DOI: 10.1109/icsme55016.2022.00011)
 
-### software_testing-16 (moderate)
+### software_testing-19 (moderate)
 
-Most flaky tests are flaky from the moment they are added, so running detectors on newly added and directly modified tests catches around 85% of them
+Average test execution time is the test characteristic most strongly correlated with flakiness rate, and splitting long-running tests is an effective mitigation; infrastructure load was not correlated
 
-**Boundary:** 55 Java projects and two detectors; the other 15% turn flaky through unrelated changes and are missed entirely
-
-**Sources:**
-
-- [A large-scale longitudinal study of flaky tests](https://consensus.app/papers/details/5cd5e4a501c3583a982affe1f59210e1/?utm_source=claude_desktop) (Wing Lam et al., 2020, 67 citations, Proceedings of the ACM on Programming Languages, DOI: 10.1145/3428270)
-
-### software_testing-23 (strong)
-
-Test smells are usually introduced when the test code is first committed and survive a long time; most removals are a by-product of other maintenance rather than deliberate refactoring
-
-**Boundary:** Open-source maintenance histories; the 17% of deliberate removals concentrate in Exception Catch/Throw and Sleepy Test
+**Boundary:** One product on one infrastructure; the null result on infrastructure load may hold only at that capacity headroom
 
 **Sources:**
 
-- [An empirical investigation into the nature of test smells](https://consensus.app/papers/details/85d4bdd891765aa6a8039bb862afabb5/?utm_source=claude_desktop) (Michele Tufano et al., 2016, 169 citations, ASE 2016, DOI: 10.1145/2970276.2970340)
-- [The secret life of test smells - an empirical study on test smell evolution and maintenance](https://consensus.app/papers/details/8678a777a8415f6ab8b734aac2a6f2fa/?utm_source=claude_desktop) (Dong Jae Kim et al., 2021, 43 citations, Empirical Software Engineering, DOI: 10.1007/s10664-021-09969-1)
-
-### software_testing-24 (moderate)
-
-Most individual test smell types have only a minimal effect on post-release defects, and current smell-detection rules are widely judged too strict and poorly matched to real maintainability concerns
-
-**Boundary:** Measured through the same detection rules whose accuracy is disputed, so a minimal effect may be a measurement artefact
-
-**Sources:**
-
-- [Test smells 20 years later: detectability, validity, and reliability](https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop) (Annibale Panichella et al., 2022, 43 citations, Empirical Software Engineering, DOI: 10.1007/s10664-022-10207-5)
-- [The secret life of test smells - an empirical study on test smell evolution and maintenance](https://consensus.app/papers/details/8678a777a8415f6ab8b734aac2a6f2fa/?utm_source=claude_desktop) (Dong Jae Kim et al., 2021, 43 citations, Empirical Software Engineering, DOI: 10.1007/s10664-021-09969-1)
-- [Machine learning-based test smell detection](https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop) (Valeria Pontillo et al., 2022, 30 citations, Empirical Software Engineering, DOI: 10.1007/s10664-023-10436-2)
-
-### software_testing-33 (moderate)
-
-Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not
-
-**Boundary:** Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested
-
-**Sources:**
-
-- [Mock objects for testing java systems](https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop) (D. Spadini et al., 2018, 52 citations, Empirical Software Engineering, DOI: 10.1007/s10664-018-9663-0)
-- [To Mock or Not to Mock? An Empirical Study on Mocking Practices](https://consensus.app/papers/details/8dc0aceea0b755c8ad560a3c7cc02cad/?utm_source=claude_desktop) (D. Spadini et al., 2017, 30 citations, MSR 2017, DOI: 10.1109/msr.2017.61)
-
-### software_testing-34 (moderate)
-
-Mocking increases coupling between test and production code; mocks introduced with a test persist for its whole lifetime and force test changes whenever production code changes
-
-**Boundary:** Same Java/Mockito setting; coupling is measured by co-change, not by developer effort or defect escape
-
-**Sources:**
-
-- [Mock objects for testing java systems](https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop) (D. Spadini et al., 2018, 52 citations, Empirical Software Engineering, DOI: 10.1007/s10664-018-9663-0)
-
-### software_testing-36 (moderate)
-
-Test doubles can themselves introduce test smells and outright mistakes into test code
-
-**Boundary:** Android applications; several of the mistakes catalogued are specific to that framework's lifecycle
-
-**Sources:**
-
-- [Use of Test Doubles in Android Testing: An In-Depth Investigation](https://consensus.app/papers/details/fa9b3062f1ff5070a69c709d2d062390/?utm_source=claude_desktop) (M. Fazzini et al., 2022, 26 citations, ICSE 2022, DOI: 10.1145/3510003.3510175)
+- [Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA](https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop) (Alexander Berndt et al., 2024, 6 citations, ESEM 2024, DOI: 10.1145/3674805.3695407)
 
 ### software_testing-42 (moderate)
 
@@ -227,16 +152,6 @@ Among the flakiness factors practitioners name, test case size and test case sim
 
 - [Empirical analysis of practitioners' perceptions of test flakiness factors](https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop) (Azeem Ahmad et al., 2019, 22 citations, Software Testing, DOI: 10.1002/stvr.1791)
 
-### software_testing-93 (moderate)
-
-A green build is not proof the work was done: 11% of successful jobs are rerun by developers who do not trust them, and silent failures, where a job reports success having skipped part of its tasks, come from artifact operation errors, caching errors and ignored exit codes
-
-**Boundary:** 142,387 jobs across 81 industrial projects; the silent-failure categories come from 92 public issues, so the taxonomy is documented rather than measured at scale
-
-**Sources:**
-
-- [On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI](https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop) (Henri Aïdasso et al., 2025, 4 citations, ArXiv, DOI: 10.48550/arxiv.2509.14347)
-
 ### software_testing-97 (strong)
 
 The number of assertions in a test suite correlates strongly with its fault-detection effectiveness, and that factor is what drives the apparent relationship between suite size and effectiveness
@@ -276,23 +191,3 @@ An assertion that depends on a value the test does not control is brittle by con
 **Sources:**
 
 - [Improving oracle quality by detecting brittle assertions and unused inputs in tests](https://consensus.app/papers/details/6dfe1a392d49507aaf06cfb9113800f3/?utm_source=claude_desktop) (Chen Huo et al., 2014, 58 citations, Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering, DOI: 10.1145/2635868.2635917)
-
-### software_testing-121 (moderate)
-
-Identifiers made of words let developers find defects about 19% faster than single letters or abbreviations, and letters and abbreviations do not differ from each other
-
-**Boundary:** 72 professional C# developers locating defects, within-subjects across all three naming styles; the task is defect location rather than general comprehension
-
-**Sources:**
-
-- [Shorter identifier names take longer to comprehend](https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop) (Johannes C. Hofmeister et al., 2017, 138 citations, Empirical Software Engineering, DOI: 10.1007/s10664-018-9621-x)
-
-### software_testing-122 (moderate)
-
-Longer descriptive identifier names help find semantic defects about 14% faster, the effect disappears when the defect is syntactic, and it appears for experienced developers rather than for less experienced ones
-
-**Boundary:** 88 Java developers in a web-based study; the benefit is specific to defects that require understanding the code rather than scanning it
-
-**Sources:**
-
-- [Descriptive Compound Identifier Names Improve Source Code Comprehension](https://consensus.app/papers/details/129014cd7a285020a92a9cefd846bb41/?utm_source=claude_desktop) (Andrea Schankin et al., 2018, 79 citations, 2018 IEEE/ACM 26th International Conference on Program Comprehension (ICPC), DOI: 10.1145/3196321.3196332)

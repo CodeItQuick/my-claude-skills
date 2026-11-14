@@ -36,8 +36,7 @@ export function main() {
     const keys = sections.map(section => section.key);
     const failures = [];
     const deciders = new Map();
-    // evidence.md holds the claims that the heuristics cite. It is not a heuristic.
-    for (const name of readdirSync(REFERENCES).filter(file => file.endsWith('.md') && file !== 'evidence.md').sort()) {
+    for (const name of readdirSync(REFERENCES).filter(file => file.endsWith('.md')).sort()) {
         const source = readFileSync(join(REFERENCES, name), 'utf8');
         for (const field of missingFields(source)) failures.push(`${name}: no **${field}:** field`);
         for (const key of backedKeys(source, keys)) deciders.set(key, [...(deciders.get(key) ?? []), name]);

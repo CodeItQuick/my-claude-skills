@@ -23,7 +23,7 @@ judgment about the code, not about the test text.
 - The browser end-to-end tests add nothing. No browser-only fact is involved.
 
 **Evidence:** No graded claim supports or refutes the rule. The ledger in
-`evidence.md` grades the test shapes, and none of them passes:
+`writing-test-heuristics/references/evidence.md` grades the test shapes, and none of them passes:
 
 - software_testing-44, folklore: "a suite must be mostly unit tests because
   the pyramid says so".

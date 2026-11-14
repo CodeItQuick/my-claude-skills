@@ -100,7 +100,6 @@ The case names are the folder names under `evals/`, shortened: `h03` is
 | `owning-layer.md` | h09 |
 | `wait-before-a-held-read.md` | h10 |
 | `wiring-not-a-copy.md` | h11 |
-| `evidence.md` | **uncovered** |
 
 ## Limits of this map
 

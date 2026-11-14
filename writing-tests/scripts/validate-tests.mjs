@@ -638,7 +638,7 @@ const assignmentTo = name => new RegExp(`(?<![.\\w$])${name}\\s*(?:[-+*/%]?=(?![
 
 /**
  * The checks from the flakiness and readability claims in
- * references/evidence.md. Failures are exact patterns,
+ * writing-test-heuristics/references/evidence.md. Failures are exact patterns,
  * warnings are heuristics a reader judges, and info is context for the one
  * file being edited, printed only with `--info`.
  */

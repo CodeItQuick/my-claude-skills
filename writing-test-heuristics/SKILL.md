@@ -45,7 +45,7 @@ The project facts live in the repository, not here. If the repository has
 `.claude/writing-tests/project.md`, read it first. It can name:
 
 - the backlog, and the skill or script that files a ticket
-- a ledger of graded claims beyond `writing-tests/references/evidence.md`
+- a ledger of graded claims beyond `references/evidence.md`
 - the test folders, for the snapshots in step 4
 - a skill validator to run in step 8
 
@@ -155,7 +155,7 @@ added.
 ### 3. Check the evidence
 
 `writing-tests/SKILL.md` cites no claims. Search
-`writing-tests/references/evidence.md`, and the project's ledger if
+`references/evidence.md`, and the project's ledger if
 `project.md` names one, for the words of the shape, and for `smell`,
 `heuristic` and `detector`. Check that each claim says what you cite it for.
 One run found software_testing-19, which measures execution time, cited for
