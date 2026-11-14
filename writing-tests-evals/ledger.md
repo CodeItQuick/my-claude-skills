@@ -60,7 +60,7 @@ for the section showed a gap in another iteration. Rows 1 to 7 have no gap.
 
 | # | Section | Proposed cut | Evidence | Status | Iteration |
 |---|---|---|---|---|---|
-| 1 | Inv: no shared `let` | Delete the bullet "No `let` that tests share" | e2e-08 tied in iterations 5 and 6. review-cart tied in iteration 4. | untried | 14: no decision, grader faults in review-cart 3 to 6 and e2e-08 3 |
+| 1 | Inv: no shared `let` | Delete the bullet "No `let` that tests share" | e2e-08 tied in iterations 5 and 6. review-cart tied in iteration 4. | accepted 50f2c42 | 14: no decision, grader faults. 15: e2e-08 12/12 both, review-cart 25/27 against 24/27 |
 | 2 | Inv: info only | Delete the bullet "Info only" | e2e-10 tied in iteration 5. | untried | |
 | 3 | Inv: 20 lines | Delete the measurement sentences. Keep "A test body is 20 lines or fewer. Warning." | e2e-10 tied in iteration 5. h07 tied in iterations 9 and 10. | untried | |
 | 4 | Inv: an e2e assertion retries | Delete the last two sentences, on the held `const` and on `toPass` | e2e-09 tied in iteration 5. h10 tied in iterations 9 and 10. | untried | |
