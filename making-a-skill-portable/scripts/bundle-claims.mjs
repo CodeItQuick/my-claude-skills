@@ -7,6 +7,10 @@
  *   node bundle-claims.mjs <skill dir> <ledger dir>          write evidence.md
  *   node bundle-claims.mjs <skill dir> <ledger dir> --check  exit 1 if a cited claim is missing from it
  *
+ * `<skill dir>` can list more folders after a comma, as in
+ * `writing-test-heuristics,writing-tests`. The claims cited in every folder go
+ * to the first folder's evidence.md.
+ *
  * A claim id is `<ledger file name>-<number>`, as in software_testing-97 from
  * software_testing.md. The ledger's Questions column keys this repository's
  * quiz banks, so it is not copied.
@@ -79,9 +83,11 @@ export function evidenceFor(rows, sources) {
     ].join('\n');
 }
 
-export function main([skillDir, ledgerDir, flag]) {
+export function main([skillDirs, ledgerDir, flag]) {
+    const citingDirs = skillDirs.split(',');
+    const skillDir = citingDirs[0];
     const areas = readdirSync(ledgerDir).filter(name => name.endsWith('.md') && name !== 'README.md').map(name => basename(name, '.md'));
-    const texts = filesUnder(skillDir).filter(path => !path.endsWith(EVIDENCE)).map(path => readFileSync(path, 'utf8'));
+    const texts = citingDirs.flatMap(filesUnder).filter(path => !path.endsWith(EVIDENCE)).map(path => readFileSync(path, 'utf8'));
     const ids = citedIds(texts, areas);
 
     if (flag === '--check') {
