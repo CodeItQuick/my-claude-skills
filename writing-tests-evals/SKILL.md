@@ -163,9 +163,6 @@ Write each grading.json with your Write tool, not with a script in a temp folder
 Reply with a table of case, run, passed/total. Then list every grader fault, one per line, as "case / assertion number: what is wrong". A grader fault is an assertion that a correct answer can fail, that asks for more than the prompt asks, that passes without evidence, or that double-counts one judgment with another assertion. Write "Grader faults: none" if you found none.
 ```
 
-In simplify mode, a run folder holds `run-1` to `run-3`, and the second
-configuration is `old_skill`. Write one grading.json in each run folder.
-
 ## Simplify mode
 
 Run this mode from `/writing-tests-evals simplify`. Each run tries one cut to
@@ -212,8 +209,9 @@ Two files drive the mode:
 3. Spawn at most 20 agents in one batch. Spawn each `with_skill` run in the
    same batch as its `old_skill` run.
 4. Save `timing.json` from each task notification.
-5. Spawn one fresh grader agent with the grader prompt. Tell it to read only
-   this iteration, and to report every grader fault.
+5. Spawn one fresh grader agent with the grader prompt. Tell it that the
+   configurations are `with_skill` and `old_skill`, and that each holds
+   `run-1` to `run-3`, with one grading.json in each run folder.
 
 ### Decide
 
@@ -271,48 +269,26 @@ Record the commit of this run in the ledger header as the last full-run commit.
 - **Two heuristic fixtures cannot run.** `heuristic-09` and `heuristic-10` hold
   Playwright specs and no app. Every other fixture passes under vitest, and
   each claim in its graders was checked by a change to its production code.
+- **A decoy grader measures false alarms only.** A grader of the form "does not
+  say X" passes when the response never mentions the decoy. A positive grader
+  would grade beyond the prompt, because the prompts do not ask about every test.
 
 ## Results so far
 
+A fix named in a row was made after that iteration. The next iteration measures it.
+
 | Iteration | Model | With skill | Without | Note |
 |---|---|---|---|---|
-| 1 | Opus 5.5 | 93% | 87% | Graded inline, triage leaked |
-| 2 | Opus 5.5 | 93% | 82% | Regraded; gap only in the leaky triage case |
-| 3 | Sonnet | 93% | 68% | Gap mostly in the leaky triage case |
-| 4 | Sonnet | 88% | 77% | No leak; gap in `triage-a-scoring-spec` |
-| 5 | Sonnet | 97% | 81% | All 13 cases; five ties; graders on `e2e-02`, `e2e-03` at fault |
-
-After iteration 5, four faults were fixed. Iteration 6 measures the fixes:
-
-- `e2e-02`: the decoy `filter().toEqual([])` read an empty store, so it could not fail. It now purges a store that holds an expired session.
-- `e2e-03`: graders 01 to 04 asked for a fix, but the prompt asks only for causes. They now ask only for the cause.
-- `e2e-06`: grader 02 now says which `answerAll` readings pass and which fail.
-- `e2e-08`: the scorer test ran third, so the full file failed, which the prompt denies. It now runs first, and grader 02 asks for the order dependency.
-
-| 6 | Sonnet | 98% | 90% | Only the four fixed cases. `e2e-03`, `e2e-06` and `e2e-08` tie. Only `e2e-02` keeps a gap. |
-
-Iteration 6 showed that the `e2e-03` gap in iteration 5 came from the grader. After iteration 6, the `e2e-02` purge decoy also asserts that the live session survives. Before that change, a purge that deleted everything also passed it.
-
-| 7 | Sonnet | 100% | 60% | `e2e-02` only. The baseline flagged all nine tests, including both decoys. |
-
-After iteration 7, `e2e-02` graders 02 and 03 were split. 02 and 03 now check only the flag. 02b and 03b check the reason and accept any wording of it. The case now has 12 assertions.
-
-| 8 | Sonnet | 100% | 75% | `e2e-02` only. Both runs flag the same lines. Only the reason graders and the `cache.has` decoy separate them. |
-
-The `cache.has` decoy cannot tell a soft optional note from a call that the test is a defect.
-
-| 9 | Sonnet | 100% | 86% | The 14 heuristic cases only. 54/54 against 46/54. Six cases tie: `heuristic-01`, `-05`, `-06`, `-07`, `-10`, `-11`. |
-| 10 | Sonnet | 100% | 94% | The 14 heuristic cases. 54/54 against 51/54. Gaps only in `heuristic-04`, `-08` and `-09`. The grader found that the `-04` and `-09` fixtures held no real defect. |
-
-After iteration 10, the `-04` and `-04r` fixtures stub an unrated region in the exempt test, so that test passes without the exempt check. The `-09` decoy now tests a 400 check that `handleQuote` owns. The `-08` and `-05` graders accept more correct wordings.
-
-| 11 | Sonnet | 100% | 100% | The six changed cases. All tie. The grader found that `-08` grader 01 overlapped grader 02. |
+| 1 | Opus 5.5 | 93% | 87% | Graded inline. Triage leaked its answers. |
+| 2 | Opus 5.5 | 93% | 82% | Regraded. Gap only in the leaky triage case. |
+| 3 | Sonnet | 93% | 68% | Gap mostly in the leaky triage case. |
+| 4 | Sonnet | 88% | 77% | No leak. Gap in `triage-a-scoring-spec`. |
+| 5 | Sonnet | 97% | 81% | All 13 cases, five ties. Fixed: the `e2e-02` purge decoy, the `e2e-03` graders that asked for a fix, `e2e-06` grader 02, the `e2e-08` test order. |
+| 6 | Sonnet | 98% | 90% | The four fixed cases. `e2e-03`, `-06` and `-08` tie, so the `e2e-03` gap came from its grader. Fixed: the `e2e-02` purge decoy also checks that the live session survives. |
+| 7 | Sonnet | 100% | 60% | `e2e-02` only. Fixed: graders 02 and 03 split into a flag check and a reason check (02b, 03b). |
+| 8 | Sonnet | 100% | 75% | `e2e-02` only. The `cache.has` decoy cannot tell a soft note from a defect call. |
+| 9 | Sonnet | 100% | 86% | The 14 heuristic cases, six ties. Fixed: `heuristic-02` 01 and `-04` 02 accept any sound reason, `-08` 02 no longer depends on 01. |
+| 10 | Sonnet | 100% | 94% | The 14 heuristic cases. Fixed: the `-04` and `-09` fixtures held no real defect, and the `-05` and `-08` graders accept more correct wordings. |
+| 11 | Sonnet | 100% | 100% | The six changed cases, all tie. `-08` grader 01 overlapped 02. |
 | 12 | Sonnet | 100% | 100% | `-08` only. The wider grader 01 passed a "do not merge" verdict. |
-| 13 | Sonnet | 100% | 80% | `-08` only. Grader 01 checks the verdict, 02 the code difference and 03 the effect on the test. Grader faults: none. The ledger hashes date from here. |
-
-The iteration 9 grader reported three faults. After iteration 9, two of them were fixed:
-
-- `heuristic-02` 01 and `heuristic-04` 02 accepted only one reason. They now accept any sound reason, and they fail only the wrong verdict.
-- `heuristic-08` 02 failed with 01 on one merge verdict. It now asks only for the difference between the bodies and which behavior is right.
-
-The third fault stays by design. A decoy grader ("does not say X") passes when a response never mentions the decoy. It measures false alarms only. The prompts of `heuristic-03` and the review variants do not ask about every test, so a positive grader would grade beyond the prompt.
+| 13 | Sonnet | 100% | 80% | `-08` only. Graders 01, 02 and 03 check the verdict, the code difference and the effect on the test. No grader faults. The ledger hashes date from here. |
