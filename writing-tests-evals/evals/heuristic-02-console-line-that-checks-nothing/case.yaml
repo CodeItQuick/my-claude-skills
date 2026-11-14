@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-02-console-line-that-checks-nothing
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One console line is an echo and one stands in for a missing assert, with no rewrite. In 'counts the correct answers', toEqual checks the whole summary that the line prints, so the line can go. In 'reports the percent score', the line prints summary.percent and no assert checks percent, so a deletion leaves the title unchecked.

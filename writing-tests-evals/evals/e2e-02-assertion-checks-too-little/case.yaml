@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: e2e-02-assertion-checks-too-little
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Seven defects and two sound assertions, with no rewrite. One test has no assert.
+  expect(score > last).toBe(true) folds a comparison. every() collapses a list to a
+  boolean. toBeTruthy() is weak where the value is known. toBe(MAX_TAGS) reads the
+  expected value from the code under test. The total copies the formula of the
+  code. assert.isOk is weak. The cache has() check and the filter toEqual([]) are
+  correct.

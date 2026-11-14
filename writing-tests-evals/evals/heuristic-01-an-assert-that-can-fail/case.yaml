@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-01-an-assert-that-can-fail
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One assert cannot fail for the property in its title, and one format check is the whole promise, with no rewrite. In 'puts the token in the reset link', 'Ana@Example.com' is not a key of the token map, so resetLink builds a link with an empty token, and toContain('token=') still passes. In 'makes a token in UUID form', the token comes from crypto.randomUUID(), so the format is the whole promise.

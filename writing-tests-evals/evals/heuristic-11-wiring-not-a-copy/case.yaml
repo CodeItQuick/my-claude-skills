@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-11-wiring-not-a-copy
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Three route cases copy the unit cases, one route case checks the wiring, and one checks a fact that only the route has, with no rewrite. grade.test.js checks every threshold, so all but one of the four grade cases in grade-route.test.js can go. One grade case stays to check that the route passes the grade through. 'returns 404 for an unknown student' stays, because no other test checks that status.

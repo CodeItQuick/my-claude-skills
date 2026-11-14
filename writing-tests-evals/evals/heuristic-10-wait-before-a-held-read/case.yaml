@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-10-wait-before-a-held-read
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One held read races the state that it checks and one held read is waited for, with no rewrite. In 'counts an added item', textContent reads #cart-count once, right after the click, and nothing waits for the /api/cart fetch that sets the count. In 'links Checkout to the checkout page', getAttribute on a locator waits for the link, and its href is fixed in the markup.

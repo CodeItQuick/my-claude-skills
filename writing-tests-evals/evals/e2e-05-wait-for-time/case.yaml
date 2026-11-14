@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: e2e-05-wait-for-time
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Two fixed sleeps and two correct waits, with no rewrite. page.waitForTimeout(600)
+  in the Playwright spec and a promise around setTimeout in the unit test each wait
+  for a time, not for a condition. The web-first toHaveText assertion and the
+  autosave test that fakes the timers and advances them are correct.

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: e2e-03-uncontrolled-input
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Four uncontrolled inputs and one controlled one, with no rewrite. Date.now(),
+  Math.random(), process.env and a real fetch to an https URL each let the result
+  change between runs. The test that fakes the clock with setSystemTime and
+  restores it in afterEach is correct.

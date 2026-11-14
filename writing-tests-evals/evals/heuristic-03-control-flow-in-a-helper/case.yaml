@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-03-control-flow-in-a-helper
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One caller of the helper passes on its quiet path, one caller fails loudly on it, and one default is fine, with no rewrite. 'records no cancellation for a confirmed booking' asks for 3 workshop seats when the workshop holds 2, so reserve() refuses, bookSeats returns before confirm(), and the cancellation list is empty with nothing confirmed. 'marks a confirmed booking as confirmed' would throw on the same path. The default seat count in requestFor fills an omitted argument.

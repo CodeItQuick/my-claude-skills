@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: e2e-08-shared-state
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Two shared-state defects and one correct reset, with no rewrite. The let tally is
+  assigned in one test and read by the next, so the second test depends on the
+  first. The module-level vi.fn() scorer is never cleared, so its call count grows
+  across tests. The let board that beforeEach resets is correct.

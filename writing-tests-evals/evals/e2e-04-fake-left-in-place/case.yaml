@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: e2e-04-fake-left-in-place
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Five leaks and one correct restore, with no rewrite. Fake timers, a spy, a stubbed
+  global, a stubbed env variable and an assigned Math.random each stay in place
+  after their test. The stubScore helper in support/stubs.js stubs fetch, and the
+  spec never unstubs it. The useRealTimers() call at the end of a body is skipped
+  when its assert fails. The logger spy that afterEach restores is correct.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: e2e-07-what-is-a-test
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Three defects and one file that is not a test, with no rewrite. The one-line arrow
+  test hides a || fallback inside its expect. The function () callback holds an if
+  that decides its assert. The Playwright test branches on isVisible(), which does
+  not wait. bank.js is data that the tests import, not a test, so it is not judged
+  as one.

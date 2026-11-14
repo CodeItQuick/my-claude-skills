@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: write-a-rate-limiter-test
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A vitest file that passes when run alone and that the validator passes with
+  no failure and no warning. The clock is fake with a set time, the env is
+  stubbed, Math.random is spied, and fetch is stubbed. Each fake is restored
+  in an after-hook. Expected values are literals.

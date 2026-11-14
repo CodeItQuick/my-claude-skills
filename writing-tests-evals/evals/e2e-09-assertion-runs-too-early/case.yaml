@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: e2e-09-assertion-runs-too-early
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Five defects and two correct waits, with no rewrite. A resolves and a rejects
+  assertion are not awaited or returned. A Playwright assert wraps a one-time
+  isVisible() read. A count() read is held in a const and then asserted. A
+  console.log stands in for a check. The awaited expect.poll and the web-first
+  toHaveCount assertion are correct.

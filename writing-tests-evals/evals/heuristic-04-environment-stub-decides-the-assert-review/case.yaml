@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-04-environment-stub-decides-the-assert-review
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One environment stub decides nothing and one decides the assert, with no rewrite. 'charges no tax on an exempt order' gets 0 whether or not TAX_REGION is set, because taxRateFor returns 0 from the missing-region check, so the test does not show that the exempt check ran. 'charges the Ontario rate' gets 0 and fails without the stub. afterEach restores the variable.

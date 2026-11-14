@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-06-expected-value-is-not-the-input
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One name is both the input and the expected value, and one use of the same name is only an input, with no rewrite. 'sends the user to an allowed page' passes HOME and expects HOME back, so a version that follows any target passes, and no test sends a target that is not allowed. In 'answers with a 302', the name is the input and the expected value is the literal 302.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: e2e-01-assertion-does-not-run
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Six defects and one sound pattern, with no rewrite. The if around an expect, the
+  try/catch around a throw, the loop with an expect inside, the ternary in the
+  scoreOf helper, the if in the beforeEach hook and the .only each let a test pass
+  without checking its claim. The for loop that declares one it() per answer is
+  parameterisation and is correct.

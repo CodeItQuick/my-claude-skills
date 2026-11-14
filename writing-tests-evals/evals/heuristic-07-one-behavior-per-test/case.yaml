@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-07-one-behavior-per-test
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One test holds two behaviors and one holds a sequence, with no rewrite. 'never goes below zero' also builds a second stock and checks isLow(), which does not need the clamp result, so it splits. 'restocks after running out' gets 7 only because the clamp to 0 held, so it stays one test.

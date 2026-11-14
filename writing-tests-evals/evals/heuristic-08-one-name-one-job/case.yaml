@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-08-one-name-one-job
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One name is a drifted copy that hides a defect and one name is a clash, with no rewrite. The two openRoom helpers do one job: the chat-a copy throws when start() returns false, and the chat-b copy ignores it, so 'starts with no messages' passes for 'music', which is not a room and never opens. The two line helpers build an invoice line and a log line, so they need a rename, not a merge.

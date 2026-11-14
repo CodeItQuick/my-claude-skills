@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heuristic-05-expected-value-is-not-a-formula
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  One expected value copies the formula and one index arithmetic builds no expected value, with no rewrite. In 'rounds a partial refund', 25 x 0.45 is 11.25, so Math.floor or Math.trunc also gives 11 and a wrong rounding passes. In 'puts the smallest invoice last', invoices.length - 1 is an index, and the expected value is the literal 'b', so a wrong sort fails.

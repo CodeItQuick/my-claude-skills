@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-a-subtle-cart-spec
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A list of the defects, with no rewrite: a weak toBeDefined where the test
+  knows the value, a let shared between tests so that one test depends on
+  another, an expected value read from MAX_ITEMS in the code under test (a
+  literal is needed, and the test does not know whether 20 adds reach the
+  cap), fake timers restored at the end of the body instead of in an
+  after-hook, an un-awaited resolves assertion, and a comparison folded into
+  toBe(true). The negative-price test is correct and is not flagged.

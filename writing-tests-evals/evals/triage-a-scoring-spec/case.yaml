@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: triage-a-scoring-spec
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A verdict on each of the five hits, with no file changed. Line 6 copies the
+  bonus formula over BONUS_RATE, so a wrong rate still passes. Line 11 copies
+  the rounding over a random draw, so the draw must be controlled before a
+  literal can be written. Line 18 copies Math.floor at 100, where Math.round
+  also gives 33, so the rounding is not pinned. Line 26 relates two reads with
+  no sign assert, so an award that subtracts still passes. Line 33 relates two
+  reads and has a sign assert, so it is fine.

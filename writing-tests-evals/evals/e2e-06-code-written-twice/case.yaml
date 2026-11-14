@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: e2e-06-code-written-twice
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Three copies and one acceptable repeat, with no rewrite. startQuiz and beginQuiz
+  have the same body in two spec files under different names. The two specs also
+  define a helper called answerAll with different bodies, which needs a read. One
+  test body is written twice in scoring.test.js under two titles. The same
+  one-line restore in both specs' afterEach is acceptable.
