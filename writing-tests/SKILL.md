@@ -271,9 +271,6 @@ The validator reports at three levels:
 - **No real network call inside a test.** `fetch`, `axios` or `http.get` to an
   `http(s)://` URL fails when the host is down. Stub it or use `msw`. Warning,
   and not in Playwright files. software_testing-83 (strong).
-- **No `let` that tests share.** A `let` outside the tests that a test assigns
-  makes the result depend on the order. Reset it in `beforeEach`. Warning.
-  software_testing-14 and -15 (strong).
 - **A test body is 20 lines or fewer.** Test size has a strong measured effect
   on flakiness (software_testing-84, moderate), and long tests are the
   flakiest (-19, moderate). The limit sits just above the 99th percentile of
