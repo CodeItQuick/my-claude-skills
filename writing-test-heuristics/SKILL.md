@@ -36,7 +36,8 @@ all 15 sections.
 A warning count of 0 does not mean that the hits were fixed.
 
 A heuristic file has six fields: Rule, Apply it, Backed in code, Evidence,
-Found by, and Why no script. `writing-tests/SKILL.md` defines them.
+Found by, and Why no script. The files in `writing-tests/references/` show the
+form.
 
 ## The project file
 
@@ -101,7 +102,7 @@ Check with `node $HOME/.claude/skills/writing-test-heuristics/scripts/validate-h
 - **No heuristic without a real defect in "Found by".** If a count finds only
   driving steps, guards and false hits, the answer is "not yet". A section
   that joins an existing heuristic needs no defect of its own.
-- **The rule stays in `writing-tests`. The question moves here.** The rule is
+- **The rule stays in the `writing-tests` validator. The question moves here.** The rule is
   what the script flags. The question decides each flagged hit. One copy of
   each, so they cannot drift apart.
 - **A heuristic file holds no fact about one repository.** The file travels
@@ -112,8 +113,9 @@ Check with `node $HOME/.claude/skills/writing-test-heuristics/scripts/validate-h
 
 Work **one section or one idea per invocation**. Two at a time share one
 classification pass, and the classes blur. Steps 1 to 6 only read, so
-separate sections can run in parallel sessions. Step 7 writes the backlog and
-`writing-tests/SKILL.md`, so it runs in one session, one section at a time.
+separate sections can run in parallel sessions. Step 7 writes the backlog,
+`references/` and `writing-tests/SKILL.md`, so it runs in one session, one
+section at a time.
 
 ### 1. Measure
 
@@ -152,26 +154,21 @@ added.
 
 ### 3. Check the evidence
 
-Read the claims that `writing-tests/SKILL.md` cites for this rule first:
-
-```bash
-grep -n -o -E "software_testing-[0-9]+|code_quality-[0-9]+" $HOME/.claude/skills/writing-tests/SKILL.md | sort -u
-```
-
-Each claim is in `writing-tests/references/evidence.md`. Check that each cited
-claim says what the prose says. One run found software_testing-19, which
-measures execution time, cited for body length. Then search
-`evidence.md`, and the project's ledger if `project.md` names one, for the
-words of the shape, and for `smell`, `heuristic` and `detector`.
+`writing-tests/SKILL.md` cites no claims. Search
+`writing-tests/references/evidence.md`, and the project's ledger if
+`project.md` names one, for the words of the shape, and for `smell`,
+`heuristic` and `detector`. Check that each claim says what you cite it for.
+One run found software_testing-19, which measures execution time, cited for
+body length.
 
 Keep the rule apart from the question. A claim that backs the rule ends
-nothing: the rule is already an Invariant, and the question still decides the
+nothing: the rule is already a validator section, and the question still decides the
 hits. Sort each claim that you find:
 
 - **Grades the idea against:** drop it, or keep only the part that the claim
   does not touch.
-- **Backs the question:** it belongs in the Invariants of `writing-tests`, not
-  in `references/`.
+- **Backs the question:** it belongs in the Checks of `writing-tests/SKILL.md`,
+  not in `references/`.
 - **Backs or limits the rule:** put it in "Evidence". software_testing-99
   limits `weak`: a partial check finds nearly as many failures as a full one.
 - **Grades the detector:** software_testing-59. Put it in "Why no script".
@@ -234,9 +231,8 @@ is no real defect, report "not yet" and stop.
   with the six fields. Write "Found by" in general terms, and end it with the
   pointer to `found-by.md` that the other files use.
 - Add this repository's instance to `.claude/writing-tests/found-by.md`.
-- Move the deciding question out of `writing-tests/SKILL.md` into the file,
-  and leave a link where it was. If the text holds no question, there is
-  nothing to move.
+- Add one line for the file under Heuristics in `writing-tests/SKILL.md`: the
+  defect, then the decoy that is fine. Keep that file at 40 lines or fewer.
 - File the real defects, the prose that disagrees, and the detector misses in
   the backlog that `project.md` names. Do not fix them. Without a backlog, list
   them in the report.
