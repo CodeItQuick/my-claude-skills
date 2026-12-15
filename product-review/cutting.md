@@ -23,7 +23,7 @@ Apply these in order. Stop when no rule fires.
 1. **Never cut a role the user named.** A role absent from the response was
    never eligible, which is not a cut — the surface filter or the posture gate
    removed it before you saw the list. Report which one, per the `--role`
-   flag in skill.md, and never substitute another role.
+   flag in SKILL.md, and never substitute another role.
 2. **Cut every role whose question the scope does not answer.** State
    the reason for each cut.
 3. **Keep at least one practitioner per declared surface.** If relevance

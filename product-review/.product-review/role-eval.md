@@ -4,7 +4,7 @@ A procedure for deciding whether an edit to one role profile makes the review
 better. Run it whenever you rewrite a profile and are not sure the new version
 is an improvement.
 
-It evaluates **role profiles only**. Not `skill.md`, not `cutting.md`, not
+It evaluates **role profiles only**. Not `SKILL.md`, not `cutting.md`, not
 `role-run.md`, and not the scripts. Those change what every role does at once,
 and a two-run comparison cannot attribute the difference.
 
@@ -34,7 +34,7 @@ profile against itself.
 2. **Assign A and B at random.** Decide by coin flip which variant is A. Write
    the mapping nowhere the user will read it before step 7.
 3. **Run the whole skill once per variant.** Follow the product-review
-   workflow in `skill.md` end to end — load the brief, name the scope, run
+   workflow in `SKILL.md` end to end — load the brief, name the scope, run
    `panel.py` — but seat only the role under test, as the `--role=<name>` flag
    does. Substitute the variant's profile path in the spawn arguments. Do not
    cut, and do not add a second role.
